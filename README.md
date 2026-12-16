@@ -138,10 +138,10 @@ For a formal run, raise `--num-trials` and the task count, and keep the hallucin
 
 ## 3. Dataset
 
-The task data is published on Hugging Face ([hdghdaoghdh/car-voice-bench](https://huggingface.co/datasets/hdghdaoghdh/car-voice-bench)). Download the `car_zh` domain and place it under `$TAU2_DATA_DIR/tau2/domains/`:
+The task data is published on Hugging Face ([hdghdaoghdh/carvoicebench](https://huggingface.co/datasets/hdghdaoghdh/carvoicebench)). Download the `car_zh` domain and place it under `$TAU2_DATA_DIR/tau2/domains/`:
 
 ```bash
-HF_DATASET_ID="hdghdaoghdh/car-voice-bench"
+HF_DATASET_ID="hdghdaoghdh/carvoicebench"
 
 uvx --python 3.12 --from huggingface-hub hf download "$HF_DATASET_ID" \
   --repo-type dataset \

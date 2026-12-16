@@ -136,10 +136,10 @@ uv run --no-sync tau2 view
 
 ## 3. 数据集
 
-任务数据发布在 Hugging Face（[hdghdaoghdh/car-voice-bench](https://huggingface.co/datasets/hdghdaoghdh/car-voice-bench)）。下载 `car_zh` 领域，并放到 `$TAU2_DATA_DIR/tau2/domains/` 下：
+任务数据发布在 Hugging Face（[hdghdaoghdh/carvoicebench](https://huggingface.co/datasets/hdghdaoghdh/carvoicebench)）。下载 `car_zh` 领域，并放到 `$TAU2_DATA_DIR/tau2/domains/` 下：
 
 ```bash
-HF_DATASET_ID="hdghdaoghdh/car-voice-bench"
+HF_DATASET_ID="hdghdaoghdh/carvoicebench"
 
 uvx --python 3.12 --from huggingface-hub hf download "$HF_DATASET_ID" \
   --repo-type dataset \
