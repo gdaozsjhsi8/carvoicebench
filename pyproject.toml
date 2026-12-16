@@ -1,0 +1,115 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tau2"
+version = "1.0.0"
+description = "Car Voice Bench: Chinese in-car voice-assistant evaluation"
+readme = "README.md"
+# Voice processing imports stdlib audioop, which was removed in Python 3.13.
+# Keep the supported interpreter range explicit and aligned with uv.lock.
+requires-python = ">=3.12,<3.13"
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY_LICENSES.md"]
+dependencies = [
+    "rich",
+    "tabulate>=0.9.0",
+    "fastapi>=0.115.11",
+    "uvicorn>=0.34.0",
+    "pandas>=2.2.3",
+    "psutil>=7.0.0",
+    "loguru>=0.7.3",
+    "docstring-parser>=0.16",
+    "litellm>=1.80.15,<1.82.7",
+    "tenacity>=9.0.0",
+    "deepdiff>=8.4.2",
+    "addict>=2.4.0",
+    "PyYAML>=6.0.2",
+    "toml>=0.10.2",
+    "python-dotenv>=1.0.0",
+    "typer>=0.12.5",
+    "requests>=2.31.0",
+    "numpy>=1.24.0",
+    "httpx>=0.24.0",
+]
+
+[project.optional-dependencies]
+voice = [
+    "elevenlabs>=1.54.0",
+    "deepgram-sdk>=3.7.3",
+    "websockets>=13.0",
+    "pyaudio>=0.2.14",
+    "jiwer>=3.0.0",
+    "scipy>=1.10.0",
+    "pydub>=0.25.0",
+    "tqdm>=4.0",
+    "aiohttp>=3.0",
+    "google-genai>=1.0.0",
+    "boto3>=1.35.0",
+    "aws-sdk-bedrock-runtime>=0.3.0",
+    "google-cloud-aiplatform>=1.38.0",
+    "google-auth>=2.23.0",
+]
+# WebRTC transport used by the gpt-live provider; live includes voice.
+# Audio NACK integration is verified against aiortc 1.15.0.
+live = [
+    "tau2[voice]",
+    "aiortc==1.15.0",
+    "av>=16.1.0,<18.0.0",
+]
+dev = [
+    "pytest>=8.3.5",
+    "pytest-xdist>=3.5.0",
+    "ruff>=0.9.1",
+    "pre-commit>=4.0.0",
+]
+experiments = [
+    "plotly>=6.0.0",
+    "matplotlib>=3.10.1",
+    "seaborn>=0.13.2",
+    "scikit-learn>=1.6.1",
+]
+all = [
+    "tau2[live,dev,experiments]",
+]
+
+[project.scripts]
+tau2 = "tau2.cli:main"
+
+[tool.pytest.ini_options]
+filterwarnings = [
+    "ignore::DeprecationWarning:litellm.*:",
+    "ignore:Pydantic serializer warnings:UserWarning:pydantic.*:",
+]
+markers = [
+    "full_duplex_integration: marks tests as full-duplex integration tests requiring OpenAI Realtime API and TTS (deselect with '-m \"not full_duplex_integration\"')",
+]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+ignore = ["E501", "F541"]
+
+[tool.ruff]
+line-length = 88
+exclude = ["*.ipynb"]
+
+# Include the benchmark and its experiment/viewer utilities in built wheels.
+[tool.hatch.build.targets.wheel]
+packages = ["src/tau2", "src/experiments"]
+
+# Include the requested source and task/noise assets in source distributions.
+# Runtime outputs are excluded.
+# Wheel installations use external data via TAU2_DATA_DIR; uv sync is editable.
+[tool.hatch.build.targets.sdist]
+include = [
+    "/src",
+    "/data/tau2",
+    "/data/voice",
+    "/README.md",
+    "/README.zh-CN.md",
+    "/LICENSE",
+    "/THIRD_PARTY_LICENSES.md",
+    "/pyproject.toml",
+    "/uv.lock",
+]
