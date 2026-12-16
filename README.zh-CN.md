@@ -72,7 +72,7 @@ uv.lock                     # 锁定依赖版本
 ### 安装
 
 ```bash
-cd car-voice-benchmark
+cd carvoicebench
 uv python install 3.12
 uv sync --python 3.12 --locked --extra voice
 

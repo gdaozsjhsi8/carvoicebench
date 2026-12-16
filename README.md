@@ -74,7 +74,7 @@ The steps below install the runtime, configure credentials, and run five tasks t
 ### Install
 
 ```bash
-cd car-voice-benchmark
+cd carvoicebench
 uv python install 3.12
 uv sync --python 3.12 --locked --extra voice
 
